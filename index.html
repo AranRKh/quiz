@@ -23,6 +23,22 @@ p.lead{font-size:18px}
 .cat{width:calc(50% - 12px);margin:6px;background:#fff;color:#0b1f4d;border:0;border-radius:14px;padding:18px 8px;font-weight:700;font-size:18px;cursor:pointer;touch-action:manipulation;border-bottom:5px solid #f2b632}
 .cat:last-child{background:#f2b632;border-bottom-color:#c8202f}
 .cat:last-child:nth-child(odd){width:calc(100% - 12px)}
+.modes{margin:0 0 14px}
+.mode{background:transparent;color:#fff;border:2px solid #fff;border-radius:30px;margin:0 6px;padding:10px 20px;font:700 16px system-ui,sans-serif;letter-spacing:1px;cursor:pointer}
+.mode.on{background:#f2b632;border-color:#f2b632;color:#0b1f4d}
+/* duel: the question on top, one side for each player */
+.arena{display:flex;width:100%;touch-action:pan-y}
+.side{width:50%;padding:8px;border-radius:14px;border:3px solid #c8202f}
+.side+.side{margin-left:10px;border-color:#13306e}
+.side .name{background:#c8202f;color:#fff;border-radius:8px;margin-bottom:10px;padding:6px;text-align:center;font:700 16px system-ui,sans-serif}
+.side+.side .name{background:#13306e}
+.arena .side .ans{padding:10px;font-size:15px}
+.side.out .ans{opacity:.35}
+.side.out .ans.bad,.side.out .ans.ok{opacity:1}
+.side.win,.side+.side.win{border-color:#1e8e4e}
+.side.win .name,.side+.side.win .name{background:#1e8e4e}
+.wait .ans{visibility:hidden}
+.duel .tag,.duel .badge,.duel .foot{display:none}
 .qcard{background:#fff;color:#0b1f4d;border-radius:20px;padding:22px 18px;border-top:8px solid #c8202f;text-align:left}
 .clock{display:flex;align-items:center;margin-bottom:10px}
 .track{flex:1;height:12px;background:#dfe6f5;border-radius:12px;overflow:hidden}
@@ -65,7 +81,15 @@ h1{font-size:6.4vh;line-height:1.1;margin:1vh 0 .4vh}
 p.sub{font-size:2.5vh;margin-bottom:2vh}
 p.lead{font-size:3.4vh}
 .grid{margin:-1vh}
-.cat,.cat:last-child:nth-child(odd){width:calc(33.33% - 2.1vh);margin:1vh;height:17vh;padding:1vh;font-size:4vh;border-radius:2.4vh;border-bottom-width:1vh}
+.cat,.cat:last-child:nth-child(odd){width:calc(33.33% - 2.1vh);margin:1vh;height:14.5vh;padding:1vh;font-size:4vh;border-radius:2.4vh;border-bottom-width:1vh}
+.modes{margin-bottom:1.6vh}
+.mode{font-size:2.6vh;padding:1.1vh 3.4vh;margin:0 1vh;border-width:.3vh;border-radius:5vh}
+.duel{width:165vh}
+.arena{margin:0 .8vh;touch-action:none}
+.side{padding:1.2vh;border-width:.5vh;border-radius:2.4vh}
+.side+.side{margin-left:3vh}
+.side .name{font-size:2.8vh;padding:.8vh;margin-bottom:1.2vh;border-radius:1.4vh}
+.arena .side .ans{width:100%;margin:0 0 1vh;min-height:8vh;padding:.7vh 2vh;font-size:2.8vh;line-height:1.15}
 .qcard{padding:2.6vh 3.4vh 1.6vh;border-radius:3vh;border-top-width:1vh}
 .clock{margin-bottom:1.4vh}
 .track{height:1.8vh;border-radius:2vh}
@@ -94,8 +118,15 @@ h1{font-size:8vw}
 p.sub{font-size:2.6vw;margin-bottom:3vw}
 p.lead{font-size:4vw}
 .grid{margin:-1vw}
-.cat,.cat:last-child:nth-child(odd){width:calc(50% - 2.1vw);margin:1vw;height:19vw;padding:1vw;font-size:4.2vw;border-radius:2.4vw;border-bottom-width:1vw}
+.cat,.cat:last-child:nth-child(odd){width:calc(50% - 2.1vw);margin:1vw;height:17vw;padding:1vw;font-size:4.2vw;border-radius:2.4vw;border-bottom-width:1vw}
 .cat:last-child:nth-child(odd){width:calc(100% - 2.1vw)}
+.modes{margin-bottom:3vw}
+.mode{font-size:3vw;padding:1.6vw 4vw;margin:0 1vw;border-width:.4vw;border-radius:6vw}
+.arena{touch-action:none}
+.side{padding:1.6vw;border-width:.6vw;border-radius:2.4vw}
+.side+.side{margin-left:3vw}
+.side .name{font-size:3.4vw;padding:1.2vw;margin-bottom:2vw;border-radius:1.4vw}
+.arena .side .ans{min-height:12vw;padding:1.6vw 2vw;font-size:3vw}
 .qcard{padding:4vw;border-radius:3vw;border-top-width:1.2vw}
 .clock{margin-bottom:2vw}
 .track{height:2vw;border-radius:2vw}
@@ -122,7 +153,7 @@ p.lead{font-size:4vw}
   <h1>Quiz &amp; Win!</h1>
   <p class="sub tag">University of Kurdistan Hewlêr · Answer correctly, then spin for a UKH gift</p>
 
-  <div id="s1"><p class="sub lead">Choose a category</p><div class="grid" id="cats"></div></div>
+  <div id="s1"><div class="modes"><button class="mode" id="m1">1 PLAYER</button><button class="mode" id="m2">1 v 1 DUEL</button></div><p class="sub lead" id="lead"></p><div class="grid" id="cats"></div><button class="big" id="random">RANDOM CATEGORY</button></div>
 
   <div id="s2" hidden>
     <div class="qcard"><div class="clock" id="clock"><div class="track"><div id="bar"></div></div><div id="secs"></div></div><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div id="opts"></div></div>
@@ -131,14 +162,14 @@ p.lead{font-size:4vw}
   </div>
 
   <div id="s3" hidden>
-    <p class="sub lead">Correct! Your wheel is spinning</p>
+    <p class="sub lead" id="spinmsg"></p>
     <div class="stage"><div class="pointer"></div><div class="disc"><canvas id="c" width="900" height="900"></canvas></div><canvas id="hub" width="900" height="900"></canvas></div>
     <button class="big plain" id="skip">SKIP</button>
   </div>
 
   <div class="foot">Merry Christmas &amp; Happy New Year from UKH</div>
 </div>
-<div id="modal"><div class="card"><h2>Congratulations!</h2><div>You won</div><div class="prize" id="prize"></div><button class="big" id="ok">Collect your gift</button></div></div>
+<div id="modal"><div class="card"><h2 id="congrats"></h2><div>You won</div><div class="prize" id="prize"></div><button class="big" id="ok">Collect your gift</button></div></div>
 <script>
 // ---- Edit prizes here (8 to 12 works best) ----
 // w = chance weight (higher = wins more often). Optional stock:N stops a prize when it runs out (resets on refresh).
@@ -406,15 +437,23 @@ var Q={
 };
 
 function $(id){return document.getElementById(id)}
-var used={},spinning=false,spinWait=null,win=0,rot=0;
+var players=1,used={},spinning=false,spinWait=null,win=0,rot=0;
 
 // ---- Screens ----
 function show(n){
   for(var i=1;i<=3;i++)$("s"+i).hidden=(i!==n);
-  $("wrap").className=n===3?"wrap wheel":"wrap";
+  $("wrap").className=n===3?"wrap wheel":n===2&&players===2?"wrap duel":"wrap";
   window.scrollTo(0,0);
 }
 function focusOn(el){if(el)el.focus()}
+function setPlayers(n){
+  players=n;
+  $("m1").className=n===1?"mode on":"mode";
+  $("m2").className=n===2?"mode on":"mode";
+  $("lead").textContent=n===2?"First correct tap wins the spin. Choose a category":"Choose a category";
+}
+$("m1").onclick=function(){setPlayers(1)};
+$("m2").onclick=function(){setPlayers(2)};
 function home(){stopTimer();show(1);focusOn($("cats").firstChild)}
 
 function shuffle(a){
@@ -424,16 +463,19 @@ function shuffle(a){
 // ---- Question timer ----
 var ticker=null;
 function stopTimer(){clearInterval(ticker);ticker=null}
+function paintClock(left){
+  $("clock").hidden=!SECONDS;
+  $("secs").textContent=Math.ceil(left);
+  $("bar").style.transform="scaleX("+(SECONDS?left/SECONDS:0)+")";
+  $("clock").className=left<=5?"clock hurry":"clock";
+}
 function startTimer(onEnd){
   stopTimer();
-  $("clock").hidden=!SECONDS;
-  if(!SECONDS)return;
+  if(!SECONDS){paintClock(0);return}
   var end=Date.now()+SECONDS*1000;
   function tick(){
     var left=Math.max(0,(end-Date.now())/1000);
-    $("secs").textContent=Math.ceil(left);
-    $("bar").style.transform="scaleX("+left/SECONDS+")";
-    $("clock").className=left<=5?"clock hurry":"clock";
+    paintClock(left);
     if(!left){stopTimer();onEnd()}
   }
   tick();ticker=setInterval(tick,100);
@@ -446,6 +488,7 @@ function ask(cat){
   var box=$("opts"),done=false,btns=[];
   $("qcat").textContent=cat;$("qtext").textContent=item[0];$("msg").textContent="";$("next").hidden=true;
   box.innerHTML="";
+  if(players===2){duel(item[0],opts);return}
   // b is the button that was pressed, or null when the time ran out
   function finish(b,ok){
     if(done)return;done=true;stopTimer();
@@ -465,17 +508,71 @@ function result(ok,late){
   if(ok){
     // the wheel opens and spins by itself
     $("msg").textContent="Correct! Well done!";
-    setTimeout(function(){show(3);spinWait=setTimeout(spin,800)},1500);
-    return;
+    toWheel("");
+  }else noSpin((late?"Time’s up!":"Not quite.")+" The right answer is highlighted.");
+}
+function noSpin(text){$("msg").textContent=text;$("next").hidden=false;focusOn($("next"))}
+// who is "" in the one-player game
+function toWheel(who){
+  $("spinmsg").textContent=(who?who+" wins!":"Correct!")+" Your wheel is spinning";
+  $("congrats").textContent="Congratulations"+(who?", "+who:"")+"!";
+  setTimeout(function(){show(3);spinWait=setTimeout(spin,800)},1500);
+}
+
+// ---- 1 v 1 duel: same question for both, first correct tap wins, a wrong tap puts that player out ----
+function duel(question,opts){
+  var arena=document.createElement("div"),sides=[],open=false,count=3;
+  function finish(){
+    open=false;stopTimer();
+    sides.forEach(function(s){opts.forEach(function(o,i){if(o.ok)s.btns[i].className="ans ok"})});
   }
-  $("msg").textContent=(late?"Time’s up!":"Not quite.")+" The right answer is highlighted.";
-  $("next").hidden=false;focusOn($("next"));
+  function press(n,i){
+    var me=sides[n];
+    if(!open||me.out)return;
+    if(opts[i].ok){
+      finish();
+      me.el.className="side win";me.name.textContent=me.who+" wins!";
+      $("msg").textContent=me.who+" was first!";
+      toWheel(me.who);
+      return;
+    }
+    me.out=true;me.el.className="side out";me.name.textContent=me.who+" is out!";
+    me.btns[i].className="ans bad";
+    if(sides[1-n].out){finish();noSpin("Nobody got it! The right answer is highlighted.")}
+  }
+  [0,1].forEach(function(n){
+    var el=document.createElement("div"),name=document.createElement("div"),me={el:el,name:name,who:"Player "+(n+1),btns:[],out:false};
+    el.className="side";name.className="name";name.textContent=me.who;el.appendChild(name);
+    opts.forEach(function(o,i){
+      var b=document.createElement("button");
+      b.className="ans";b.textContent=o.t;
+      function hit(e){if(e.type==="mousedown")e.preventDefault();press(n,i)}
+      // react the moment a finger lands; mouse and remote work too
+      b.addEventListener("touchstart",hit);b.addEventListener("mousedown",hit);b.addEventListener("click",hit);
+      me.btns.push(b);el.appendChild(b);
+    });
+    sides.push(me);arena.appendChild(el);
+  });
+  // two people touching at once must not zoom the page
+  arena.addEventListener("touchstart",function(e){if(e.cancelable&&(open||e.touches.length>1))e.preventDefault()});
+  arena.addEventListener("contextmenu",function(e){e.preventDefault()});
+  $("opts").appendChild(arena);
+  if(document.activeElement)document.activeElement.blur();
+  paintClock(SECONDS);show(2);
+  arena.className="arena wait";
+  (function ready(){
+    if(count){$("qtext").textContent="Get ready… "+count;count--;setTimeout(ready,1000);return}
+    $("qtext").textContent=question;arena.className="arena";open=true;
+    startTimer(function(){finish();noSpin("Time’s up! The right answer is highlighted.")});
+  })();
 }
 Object.keys(Q).forEach(function(k){
   var b=document.createElement("button");
   b.className="cat";b.textContent=k;b.onclick=function(){ask(k)};
   $("cats").appendChild(b);
 });
+
+$("random").onclick=function(){var k=Object.keys(Q);ask(k[Math.floor(Math.random()*k.length)])};
 
 // ---- Wheel: drawn once, then the picture is turned, which is light work for a TV ----
 var COLORS=["#0b1f4d","#f2b632","#c8202f","#13306e"];
@@ -531,7 +628,7 @@ function won(){
 $("skip").onclick=function(){clearTimeout(spinWait);spinning=false;home()};
 $("next").onclick=home;
 $("ok").onclick=function(){$("modal").className="";home()};
-drawWheel();turn();
+drawWheel();turn();setPlayers(1);
 
 // ---- Snow ----
 for(var f=0;f<22;f++){
