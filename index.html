@@ -24,6 +24,12 @@ p.lead{font-size:18px}
 .cat:last-child{background:#f2b632;border-bottom-color:#c8202f}
 .cat:last-child:nth-child(odd){width:calc(100% - 12px)}
 .qcard{background:#fff;color:#0b1f4d;border-radius:20px;padding:22px 18px;border-top:8px solid #c8202f;text-align:left}
+.clock{display:flex;align-items:center;margin-bottom:10px}
+.track{flex:1;height:12px;background:#dfe6f5;border-radius:12px;overflow:hidden}
+#bar{height:100%;background:#1e8e4e;border-radius:12px;transform-origin:0 50%}
+#secs{width:2.2em;text-align:right;font:700 20px/1 system-ui,sans-serif}
+.clock.hurry #bar{background:#c8202f}
+.clock.hurry #secs{color:#c8202f}
 .qcat{font:700 13px system-ui,sans-serif;letter-spacing:2px;color:#c8202f;text-transform:uppercase}
 .qtext{font-size:22px;font-weight:700;margin:8px 0 16px;line-height:1.3}
 .ans{display:block;width:100%;margin:0 0 10px;background:#eef2fb;color:#0b1f4d;border:2px solid #c9d4ee;border-radius:12px;padding:14px;font:600 18px system-ui,sans-serif;text-align:left;cursor:pointer}
@@ -59,6 +65,9 @@ p.lead{font-size:3.4vh}
 .grid{margin:-1vh}
 .cat,.cat:last-child:nth-child(odd){width:calc(33.33% - 2.1vh);margin:1vh;height:17vh;padding:1vh;font-size:4vh;border-radius:2.4vh;border-bottom-width:1vh}
 .qcard{padding:2.6vh 3.4vh 1.6vh;border-radius:3vh;border-top-width:1vh}
+.clock{margin-bottom:1.4vh}
+.track{height:1.8vh;border-radius:2vh}
+#secs{font-size:3.6vh}
 .qcat{font-size:2.2vh}
 .qtext{font-size:3.9vh;margin:.8vh 0 2vh;line-height:1.25}
 #opts{display:flex;flex-wrap:wrap;margin:0 -.8vh}
@@ -86,6 +95,9 @@ p.lead{font-size:4vw}
 .cat,.cat:last-child:nth-child(odd){width:calc(50% - 2.1vw);margin:1vw;height:19vw;padding:1vw;font-size:4.2vw;border-radius:2.4vw;border-bottom-width:1vw}
 .cat:last-child:nth-child(odd){width:calc(100% - 2.1vw)}
 .qcard{padding:4vw;border-radius:3vw;border-top-width:1.2vw}
+.clock{margin-bottom:2vw}
+.track{height:2vw;border-radius:2vw}
+#secs{font-size:4.4vw}
 .qcat{font-size:2.6vw}
 .qtext{font-size:4.8vw;margin:1vw 0 3vw}
 .ans{font-size:3.6vw;padding:3vw;margin-bottom:2vw;border-radius:2vw;border-width:.4vw}
@@ -111,7 +123,7 @@ p.lead{font-size:4vw}
   <div id="s1"><p class="sub lead">Choose a category</p><div class="grid" id="cats"></div></div>
 
   <div id="s2" hidden>
-    <div class="qcard"><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div id="opts"></div></div>
+    <div class="qcard"><div class="clock" id="clock"><div class="track"><div id="bar"></div></div><div id="secs"></div></div><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div id="opts"></div></div>
     <div class="msg" id="msg"></div>
     <button class="big" id="next" hidden></button>
   </div>
@@ -131,6 +143,8 @@ p.lead{font-size:4vw}
 var PRIZES=[
 {n:"Power Bank",w:5},{n:"Notebook",w:20},{n:"Hoodie",w:4},{n:"Tracksuit",w:10.68},
 {n:"Shirt",w:16.66},{n:"Mug",w:8},{n:"Shirt",w:16.66},{n:"Bottle",w:8}];
+// ---- Seconds to answer each question (0 = no timer) ----
+var SECONDS=15;
 // ---- Edit questions here: [question, CORRECT answer, wrong 1, wrong 2, wrong 3] (answer order is shuffled on screen) ----
 var Q={
 "Sports":[
@@ -366,7 +380,27 @@ var Q={
 ["You find a blue biscuit tin at your Kurdish grandmother’s house. What is inside?","Needles and thread","Fresh biscuits","Chocolate","Gold coins"],
 ["A Kurdish aunt sees you for the first time in a year. What does she ask first?","“When are you getting married?”","“What is your Wi-Fi password?”","“Who won the match?”","“What is your favourite colour?”"],
 ["At a Kurdish wedding, what is the job of the “sarchopi”?","Leading the dance line","Cooking the rice","Driving the bride","Counting the money"],
-["A Kurdish family goes on a “small picnic”. What do they take with them?","The whole kitchen","One bottle of water","Only a sandwich","Just a blanket"]]
+["A Kurdish family goes on a “small picnic”. What do they take with them?","The whole kitchen","One bottle of water","Only a sandwich","Just a blanket"],
+["You visit a Kurdish house for “just one tea”. How many glasses do you drink?","At least three","Exactly one","Half a glass","None"],
+["The power goes out at home. What does everyone check first?","If the neighbours have power","If the fridge is hungry","If the moon is on","If it is Friday"],
+["You leave one light on. What does your Kurdish dad say?","“Do I own the electricity company?”","“Turn on more lights!”","“What a beautiful lamp!”","“Leave it on all week.”"],
+["It is the first sunny Friday of spring. Where is all of Erbil?","On a picnic in the mountains","At the office","At the dentist","Asleep until Sunday"],
+["What do people jump over at Newroz?","A fire","A taxi","A sheep","A fridge"],
+["How much sugar does a Kurdish grandfather put in his small glass of tea?","About half the glass","One tiny grain","None, he is on a diet","He uses salt"],
+["Your mum shouts your full name from the kitchen. What does it mean?","You are in trouble","You won a prize","She forgot your name","Dinner is cancelled"],
+["A Kurdish mum is holding one slipper and looking at you. What do you do?","Run","Look for the other slipper","Take a selfie","Ask what size it is"],
+["You have a headache. What does your Kurdish mum blame?","Your phone","The moon","The cat","The football team"],
+["Two guests are coming for dinner. How much food does a Kurdish mum cook?","Enough for twenty people","Two small sandwiches","One boiled egg","Nothing, she orders pizza"],
+["A seller in the bazaar says “Wallah, last price!” What does it mean?","There is a lower price","It is free","The shop is on fire","He wants to buy it from you"],
+["You buy a shirt for 20,000 dinars. What does your mum say?","“I could get it for 5,000!”","“So cheap! Buy ten!”","“Pay them more!”","“Is it edible?”"],
+["The wedding invitation says 6 PM. When do most Kurdish guests arrive?","Around 8 PM","At 6:00 exactly","At 4 PM, to help","The next morning"],
+["Which of these does NOT go in dolma?","Ice cream","Rice","Onion","Vine leaves"],
+["How do you say “thank you” in Kurdish?","Supas","Ciao","Sayonara","Olé"],
+["A UKH student says “I studied all night.” What really happened?","5 minutes of study, 5 hours of phone","They read the whole library","They wrote a new textbook","They taught the professor"],
+["The lecture starts at 9:00. When does the last student walk in?","9:25, holding a coffee","8:30, with flowers","9:00 exactly","The day before"],
+["What does an Erbil taxi driver ask you in the first two minutes?","“Which family are you from?”","“Can you drive instead?”","“What is your blood type?”","“Do you like my socks?”"],
+["Mum says “Guests are coming in ten minutes!” What happens?","Everyone cleans the house in a panic","Everyone goes to sleep","Everyone moves to a new house","Everyone starts painting"],
+["You ask a Kurdish friend for directions. What do they say?","“It’s very close, just go straight.”","“Turn left at the North Pole.”","“That place is on Mars.”","“Swim for ten minutes.”"]]
 };
 
 function $(id){return document.getElementById(id)}
@@ -379,11 +413,28 @@ function show(n){
   window.scrollTo(0,0);
 }
 function focusOn(el){if(el)el.focus()}
-function home(){show(1);focusOn($("cats").firstChild)}
+function home(){stopTimer();show(1);focusOn($("cats").firstChild)}
 
 function shuffle(a){
   for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}
   return a;
+}
+// ---- Question timer ----
+var ticker=null;
+function stopTimer(){clearInterval(ticker);ticker=null}
+function startTimer(onEnd){
+  stopTimer();
+  $("clock").hidden=!SECONDS;
+  if(!SECONDS)return;
+  var end=Date.now()+SECONDS*1000;
+  function tick(){
+    var left=Math.max(0,(end-Date.now())/1000);
+    $("secs").textContent=Math.ceil(left);
+    $("bar").style.transform="scaleX("+left/SECONDS+")";
+    $("clock").className=left<=5?"clock hurry":"clock";
+    if(!left){stopTimer();onEnd()}
+  }
+  tick();ticker=setInterval(tick,100);
 }
 function ask(cat){
   // each question is used once before any repeats
@@ -393,25 +444,28 @@ function ask(cat){
   var box=$("opts"),done=false,btns=[];
   $("qcat").textContent=cat;$("qtext").textContent=item[0];$("msg").textContent="";$("next").hidden=true;
   box.innerHTML="";
+  // b is the button that was pressed, or null when the time ran out
+  function finish(b,ok){
+    if(done)return;done=true;stopTimer();
+    btns.forEach(function(x,i){if(opts[i].ok)x.className="ans ok";else if(x===b)x.className="ans bad"});
+    result(ok,!b);
+  }
   opts.forEach(function(o){
     var b=document.createElement("button");
     b.className="ans";b.textContent=o.t;
-    b.onclick=function(){
-      if(done)return;done=true;
-      btns.forEach(function(x,i){if(opts[i].ok)x.className="ans ok";else if(x===b)x.className="ans bad"});
-      result(o.ok);
-    };
+    b.onclick=function(){finish(b,o.ok)};
     btns.push(b);box.appendChild(b);
   });
   show(2);focusOn(btns[0]);
+  startTimer(function(){finish(null,false)});
 }
-function result(ok){
+function result(ok,late){
   var nx=$("next");nx.hidden=false;
   if(ok){
     $("msg").textContent="Correct! Well done!";nx.textContent="GO TO THE WHEEL";
     nx.onclick=function(){show(3);spinning=false;$("spin").disabled=false;focusOn($("spin"))};
   }else{
-    $("msg").textContent="Not quite. The right answer is highlighted.";nx.textContent="TRY ANOTHER QUESTION";
+    $("msg").textContent=(late?"Time’s up!":"Not quite.")+" The right answer is highlighted.";nx.textContent="TRY ANOTHER QUESTION";
     nx.onclick=home;
   }
   focusOn(nx);
