@@ -29,15 +29,17 @@ p.lead{font-size:18px}
 /* duel: the question on top, one side for each player */
 .arena{display:flex;width:100%;touch-action:pan-y}
 .side{width:50%;padding:8px;border-radius:14px;border:3px solid #c8202f}
-.side+.side{margin-left:10px;border-color:#13306e}
+.side.two{margin-left:10px;border-color:#13306e}
 .side .name{background:#c8202f;color:#fff;border-radius:8px;margin-bottom:10px;padding:6px;text-align:center;font:700 16px system-ui,sans-serif}
-.side+.side .name{background:#13306e}
+.side.two .name{background:#13306e}
 .arena .side .ans{padding:10px;font-size:15px}
 .side.out .ans{opacity:.35}
 .side.out .ans.bad,.side.out .ans.ok{opacity:1}
-.side.win,.side+.side.win{border-color:#1e8e4e}
-.side.win .name,.side+.side.win .name{background:#1e8e4e}
-.wait .ans{visibility:hidden}
+.side.win,.side.two.win{border-color:#1e8e4e}
+.side.win .name,.side.two.win .name{background:#1e8e4e}
+.wait .ans,.wait .mid{visibility:hidden}
+.mid{display:none}
+.duel #pic{max-height:74px}
 .duel .tag,.duel .badge,.duel .foot{display:none}
 .qcard{background:#fff;color:#0b1f4d;border-radius:20px;padding:22px 18px;border-top:8px solid #c8202f;text-align:left}
 .clock{display:flex;align-items:center;margin-bottom:10px}
@@ -48,6 +50,7 @@ p.lead{font-size:18px}
 .clock.hurry #secs{color:#c8202f}
 .qcat{font:700 13px system-ui,sans-serif;letter-spacing:2px;color:#c8202f;text-transform:uppercase}
 .qtext{font-size:22px;font-weight:700;margin:8px 0 16px;line-height:1.3}
+#pic{display:block;margin:0 auto 14px;max-width:100%;max-height:168px;border-radius:10px;border:1px solid #c9d4ee}
 .ans{display:block;width:100%;margin:0 0 10px;background:#eef2fb;color:#0b1f4d;border:2px solid #c9d4ee;border-radius:12px;padding:14px;font:600 18px system-ui,sans-serif;text-align:left;cursor:pointer}
 .ans.ok{background:#1e8e4e;border-color:#1e8e4e;color:#fff}
 .ans.bad{background:#c8202f;border-color:#c8202f;color:#fff}
@@ -60,6 +63,7 @@ canvas{width:100%;height:auto;display:block}
 .big{margin-top:18px;background:#f2b632;color:#0b1f4d;border:0;border-radius:40px;padding:14px 44px;font:700 20px system-ui,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 5px 0 #b98611}
 .big.plain{background:#13306e;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .big.plain:focus{box-shadow:inset 0 0 0 2px #fff,0 0 0 4px #0b1f4d,0 0 0 9px #ff5a3c}
+.credit{margin-top:8px;font:11px system-ui,sans-serif;opacity:.75}
 .foot{margin-top:18px;font:13px system-ui,sans-serif;opacity:.7}
 #modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,12,35,.8);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
 #modal.show{display:flex}
@@ -81,13 +85,17 @@ h1{font-size:6.4vh;line-height:1.1;margin:1vh 0 .4vh}
 p.sub{font-size:2.5vh;margin-bottom:2vh}
 p.lead{font-size:3.4vh}
 .grid{margin:-1vh}
-.cat,.cat:last-child:nth-child(odd){width:calc(33.33% - 2.1vh);margin:1vh;height:14.5vh;padding:1vh;font-size:4vh;border-radius:2.4vh;border-bottom-width:1vh}
+.cat,.cat:last-child:nth-child(odd){width:calc(20% - 2.1vh);margin:1vh;height:20vh;padding:1vh;font-size:3.6vh;border-radius:2.4vh;border-bottom-width:1vh}
+
 .modes{margin-bottom:1.6vh}
 .mode{font-size:2.6vh;padding:1.1vh 3.4vh;margin:0 1vh;border-width:.3vh;border-radius:5vh}
 .duel{width:165vh}
+.home{width:165vh}
 .arena{margin:0 .8vh;touch-action:none}
+.duel #pic{display:none}
+.mid{display:block;width:60vh;height:40vh;margin:0 0 0 3vh;object-fit:contain;align-self:center}
 .side{padding:1.2vh;border-width:.5vh;border-radius:2.4vh}
-.side+.side{margin-left:3vh}
+.side.two{margin-left:3vh}
 .side .name{font-size:2.8vh;padding:.8vh;margin-bottom:1.2vh;border-radius:1.4vh}
 .arena .side .ans{width:100%;margin:0 0 1vh;min-height:8vh;padding:.7vh 2vh;font-size:2.8vh;line-height:1.15}
 .qcard{padding:2.6vh 3.4vh 1.6vh;border-radius:3vh;border-top-width:1vh}
@@ -98,11 +106,17 @@ p.lead{font-size:3.4vh}
 .qtext{font-size:3.9vh;margin:.8vh 0 2vh;line-height:1.25}
 #opts{display:flex;flex-wrap:wrap;margin:0 -.8vh}
 .ans{width:calc(50% - 1.7vh);margin:.8vh;padding:1.6vh 2.2vh;min-height:11vh;font-size:3.1vh;border-radius:1.8vh;border-width:.4vh}
+/* one player: picture on the left, answers on the right */
+.haspic:after{content:"";display:block;clear:both}
+.haspic #pic{float:left;height:35vh;max-height:none;max-width:56%;margin:1vh 2vh 1.2vh 0;object-fit:contain}
+.haspic #opts{display:block;overflow:hidden;margin:0;padding:1vh}
+.haspic .ans{width:100%;margin:0 0 .9vh;min-height:7.8vh;padding:.7vh 2.2vh}
 .msg{font-size:3.4vh;margin-top:1.8vh}
 .big{font-size:3.2vh;padding:1.7vh 6vh;border-radius:6vh;margin-top:2vh}
 .wheel .sub.tag,.wheel .foot{display:none}
 .stage{max-width:62vh}
 .foot{font-size:1.9vh;margin-top:2vh}
+.credit{position:fixed;left:0;right:0;bottom:.5vh;margin:0;font-size:1.5vh}
 .card{max-width:76vh;padding:5vh;border-radius:3vh;border-top-width:1.4vh}
 .card h2{font-size:5vh}
 .card div{font-size:3vh}
@@ -120,11 +134,13 @@ p.lead{font-size:4vw}
 .grid{margin:-1vw}
 .cat,.cat:last-child:nth-child(odd){width:calc(50% - 2.1vw);margin:1vw;height:17vw;padding:1vw;font-size:4.2vw;border-radius:2.4vw;border-bottom-width:1vw}
 .cat:last-child:nth-child(odd){width:calc(100% - 2.1vw)}
+#pic{height:21vw;max-height:none;margin-bottom:3vw}
+.duel #pic{height:21vw;max-height:none}
 .modes{margin-bottom:3vw}
 .mode{font-size:3vw;padding:1.6vw 4vw;margin:0 1vw;border-width:.4vw;border-radius:6vw}
 .arena{touch-action:none}
 .side{padding:1.6vw;border-width:.6vw;border-radius:2.4vw}
-.side+.side{margin-left:3vw}
+.side.two{margin-left:3vw}
 .side .name{font-size:3.4vw;padding:1.2vw;margin-bottom:2vw;border-radius:1.4vw}
 .arena .side .ans{min-height:12vw;padding:1.6vw 2vw;font-size:3vw}
 .qcard{padding:4vw;border-radius:3vw;border-top-width:1.2vw}
@@ -138,6 +154,7 @@ p.lead{font-size:4vw}
 .big,.card .big{font-size:4vw;padding:2.4vw 8vw;border-radius:8vw;margin-top:4vw}
 .stage{max-width:82vw}
 .foot{font-size:2.2vw;margin-top:3vw}
+.credit{font-size:1.5vw}
 .card{max-width:80vw;padding:6vw;border-radius:3vw}
 .card h2{font-size:6vw}
 .card div{font-size:4vw}
@@ -156,9 +173,10 @@ p.lead{font-size:4vw}
   <div id="s1"><div class="modes"><button class="mode" id="m1">1 PLAYER</button><button class="mode" id="m2">1 v 1 DUEL</button></div><p class="sub lead" id="lead"></p><div class="grid" id="cats"></div><button class="big" id="random">RANDOM CATEGORY</button></div>
 
   <div id="s2" hidden>
-    <div class="qcard"><div class="clock" id="clock"><div class="track"><div id="bar"></div></div><div id="secs"></div></div><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div id="opts"></div></div>
+    <div class="qcard" id="qcard"><div class="clock" id="clock"><div class="track"><div id="bar"></div></div><div id="secs"></div></div><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><img id="pic" alt="" hidden><div id="opts"></div></div>
     <div class="msg" id="msg"></div>
     <button class="big" id="next" hidden>TRY ANOTHER QUESTION</button>
+    <div class="credit" id="credit"></div>
   </div>
 
   <div id="s3" hidden>
@@ -170,6 +188,7 @@ p.lead{font-size:4vw}
   <div class="foot">Merry Christmas &amp; Happy New Year from UKH</div>
 </div>
 <div id="modal"><div class="card"><h2 id="congrats"></h2><div>You won</div><div class="prize" id="prize"></div><button class="big" id="ok">Collect your gift</button></div></div>
+<script src="pictures.js"></script>
 <script>
 // ---- Edit prizes here (8 to 12 works best) ----
 // w = chance weight (higher = wins more often). Optional stock:N stops a prize when it runs out (resets on refresh).
@@ -179,6 +198,7 @@ var PRIZES=[
 // ---- Seconds to answer each question (0 = no timer) ----
 var SECONDS=20;
 // ---- Edit questions here: [question, CORRECT answer, wrong 1, wrong 2, wrong 3] (answer order is shuffled on screen) ----
+// In "Cities", the last item is the name of the picture in pictures.js
 var Q={
 "Sports":[
 ["Which Iraqi player was named Man of the Match in the 2007 AFC Asian Cup final?","Nashat Akram","Younis Mahmoud","Hawar Mulla Mohammed","Ahmed Manajid"],
@@ -433,16 +453,31 @@ var Q={
 ["The lecture starts at 9:00. When does the last student walk in?","9:25, holding a coffee","8:30, with flowers","9:00 exactly","The day before"],
 ["What does an Erbil taxi driver ask you in the first two minutes?","“Which family are you from?”","“Can you drive instead?”","“What is your blood type?”","“Do you like my socks?”"],
 ["Mum says “Guests are coming in ten minutes!” What happens?","Everyone cleans the house in a panic","Everyone goes to sleep","Everyone moves to a new house","Everyone starts painting"],
-["You ask a Kurdish friend for directions. What do they say?","“It’s very close, just go straight.”","“Turn left at the North Pole.”","“That place is on Mars.”","“Swim for ten minutes.”"]]
+["You ask a Kurdish friend for directions. What do they say?","“It’s very close, just go straight.”","“Turn left at the North Pole.”","“That place is on Mars.”","“Swim for ten minutes.”"]],
+"Cities":[
+["Which city is this?","Erbil","Baghdad","Cairo","Tehran","erbil"],
+["Which city is this, seen from the sky?","Erbil","Dubai","Baghdad","Zakho","erbilsky"],
+["This old stone bridge is called Delal. Which city is it in?","Zakho","Erbil","Halabja","Kirkuk","zakho"],
+["Which town sits on top of this mountain?","Amedi","Halabja","Koya","Soran","amedi"],
+["Which town, famous for its Newroz fires on the mountain, is this?","Akre","Kirkuk","Erbil","Halabja","akre"],
+["Which Kurdish city is this?","Sulaymaniyah","Erbil","Zakho","Kirkuk","suli"],
+["Which city is this?","Paris","London","Rome","Madrid","paris"],
+["Which city is this?","Rome","Athens","Paris","Istanbul","rome"],
+["Which city is this?","London","Paris","New York","Berlin","london"],
+["These pyramids are next to which city?","Cairo","Baghdad","Istanbul","Dubai","cairo"],
+["Which city is this leaning tower in?","Pisa","Paris","Venice","London","pisa"],
+["Which city is this?","New York","London","Paris","Tokyo","newyork"],
+["Which country is the Taj Mahal in?","India","Iran","Turkey","Egypt","agra"]]
 };
 
+if(!window.PICS)delete Q.Cities; // the pictures did not load
 function $(id){return document.getElementById(id)}
 var players=1,used={},spinning=false,spinWait=null,win=0,rot=0;
 
 // ---- Screens ----
 function show(n){
   for(var i=1;i<=3;i++)$("s"+i).hidden=(i!==n);
-  $("wrap").className=n===3?"wrap wheel":n===2&&players===2?"wrap duel":"wrap";
+  $("wrap").className=n===3?"wrap wheel":n===2&&players===2?"wrap duel":n===1?"wrap home":"wrap";
   window.scrollTo(0,0);
 }
 function focusOn(el){if(el)el.focus()}
@@ -484,11 +519,14 @@ function ask(cat){
   // each question is used once before any repeats
   if(!used[cat]||!used[cat].length)used[cat]=shuffle(Q[cat].map(function(_,i){return i}));
   var item=Q[cat][used[cat].pop()];
-  var opts=shuffle(item.slice(1).map(function(t,i){return {t:t,ok:i===0}}));
+  var opts=shuffle(item.slice(1,5).map(function(t,i){return {t:t,ok:i===0}}));
   var box=$("opts"),done=false,btns=[];
   $("qcat").textContent=cat;$("qtext").textContent=item[0];$("msg").textContent="";$("next").hidden=true;
   box.innerHTML="";
-  if(players===2){duel(item[0],opts);return}
+  var pic=$("pic");pic.style.visibility="";pic.hidden=!item[5];$("qcard").className=item[5]&&players===1?"qcard haspic":"qcard";
+  $("credit").textContent=item[5]?PICBY[item[5]]:"";
+  if(item[5])pic.src=PICS[item[5]];
+  if(players===2){duel(item[0],opts,item[5]);return}
   // b is the button that was pressed, or null when the time ran out
   function finish(b,ok){
     if(done)return;done=true;stopTimer();
@@ -520,7 +558,7 @@ function toWheel(who){
 }
 
 // ---- 1 v 1 duel: same question for both, first correct tap wins, a wrong tap puts that player out ----
-function duel(question,opts){
+function duel(question,opts,picName){
   var arena=document.createElement("div"),sides=[],open=false,count=3;
   function finish(){
     open=false;stopTimer();
@@ -531,18 +569,18 @@ function duel(question,opts){
     if(!open||me.out)return;
     if(opts[i].ok){
       finish();
-      me.el.className="side win";me.name.textContent=me.who+" wins!";
+      me.el.className=me.base+" win";me.name.textContent=me.who+" wins!";
       $("msg").textContent=me.who+" was first!";
       toWheel(me.who);
       return;
     }
-    me.out=true;me.el.className="side out";me.name.textContent=me.who+" is out!";
+    me.out=true;me.el.className=me.base+" out";me.name.textContent=me.who+" is out!";
     me.btns[i].className="ans bad";
     if(sides[1-n].out){finish();noSpin("Nobody got it! The right answer is highlighted.")}
   }
   [0,1].forEach(function(n){
-    var el=document.createElement("div"),name=document.createElement("div"),me={el:el,name:name,who:"Player "+(n+1),btns:[],out:false};
-    el.className="side";name.className="name";name.textContent=me.who;el.appendChild(name);
+    var el=document.createElement("div"),name=document.createElement("div"),me={el:el,name:name,who:"Player "+(n+1),btns:[],out:false,base:n?"side two":"side"};
+    el.className=me.base;name.className="name";name.textContent=me.who;el.appendChild(name);
     opts.forEach(function(o,i){
       var b=document.createElement("button");
       b.className="ans";b.textContent=o.t;
@@ -551,6 +589,8 @@ function duel(question,opts){
       b.addEventListener("touchstart",hit);b.addEventListener("mousedown",hit);b.addEventListener("click",hit);
       me.btns.push(b);el.appendChild(b);
     });
+    // on wide screens the picture stands between the two players
+    if(n&&picName){var m=document.createElement("img");m.className="mid";m.alt="";m.src=PICS[picName];arena.appendChild(m)}
     sides.push(me);arena.appendChild(el);
   });
   // two people touching at once must not zoom the page
@@ -559,10 +599,10 @@ function duel(question,opts){
   $("opts").appendChild(arena);
   if(document.activeElement)document.activeElement.blur();
   paintClock(SECONDS);show(2);
-  arena.className="arena wait";
+  arena.className="arena wait";$("pic").style.visibility="hidden";
   (function ready(){
     if(count){$("qtext").textContent="Get ready… "+count;count--;setTimeout(ready,1000);return}
-    $("qtext").textContent=question;arena.className="arena";open=true;
+    $("qtext").textContent=question;arena.className="arena";$("pic").style.visibility="";open=true;
     startTimer(function(){finish();noSpin("Time’s up! The right answer is highlighted.")});
   })();
 }
