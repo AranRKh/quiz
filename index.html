@@ -38,6 +38,7 @@ p.lead{font-size:18px}
 .msg{font:700 20px system-ui,sans-serif;margin:6px 0 0}
 .stage{position:relative;width:100%;max-width:480px;margin:0 auto;border-radius:50%;box-shadow:0 10px 24px rgba(0,0,0,.5)}
 canvas{width:100%;height:auto;display:block}
+.disc{overflow:hidden;border-radius:50%}
 #hub{position:absolute;left:0;top:0}
 .pointer{position:absolute;top:-6px;left:50%;margin-left:-18px;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:42px solid #c8202f;z-index:3}
 .big{margin-top:18px;background:#f2b632;color:#0b1f4d;border:0;border-radius:40px;padding:14px 44px;font:700 20px system-ui,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 5px 0 #b98611}
@@ -75,7 +76,7 @@ p.lead{font-size:3.4vh}
 .msg{font-size:3.4vh;margin-top:1.8vh}
 .big{font-size:3.2vh;padding:1.7vh 6vh;border-radius:6vh;margin-top:2vh}
 .wheel .sub.tag,.wheel .foot{display:none}
-.stage{max-width:62vh}
+.stage{max-width:70vh}
 .foot{font-size:1.9vh;margin-top:2vh}
 .card{max-width:76vh;padding:5vh;border-radius:3vh;border-top-width:1.4vh}
 .card h2{font-size:5vh}
@@ -125,13 +126,12 @@ p.lead{font-size:4vw}
   <div id="s2" hidden>
     <div class="qcard"><div class="clock" id="clock"><div class="track"><div id="bar"></div></div><div id="secs"></div></div><div class="qcat" id="qcat"></div><div class="qtext" id="qtext"></div><div id="opts"></div></div>
     <div class="msg" id="msg"></div>
-    <button class="big" id="next" hidden></button>
+    <button class="big" id="next" hidden>TRY ANOTHER QUESTION</button>
   </div>
 
   <div id="s3" hidden>
-    <p class="sub lead">Correct! Spin the wheel</p>
-    <div class="stage"><div class="pointer"></div><canvas id="c" width="900" height="900"></canvas><canvas id="hub" width="900" height="900"></canvas></div>
-    <button class="big" id="spin">SPIN</button>
+    <p class="sub lead">Correct! Your wheel is spinning</p>
+    <div class="stage"><div class="pointer"></div><div class="disc"><canvas id="c" width="900" height="900"></canvas></div><canvas id="hub" width="900" height="900"></canvas></div>
   </div>
 
   <div class="foot">Merry Christmas &amp; Happy New Year from UKH</div>
@@ -144,7 +144,7 @@ var PRIZES=[
 {n:"Power Bank",w:5},{n:"Notebook",w:20},{n:"Hoodie",w:4},{n:"Tracksuit",w:10.68},
 {n:"Shirt",w:16.66},{n:"Mug",w:8},{n:"Shirt",w:16.66},{n:"Bottle",w:8}];
 // ---- Seconds to answer each question (0 = no timer) ----
-var SECONDS=15;
+var SECONDS=20;
 // ---- Edit questions here: [question, CORRECT answer, wrong 1, wrong 2, wrong 3] (answer order is shuffled on screen) ----
 var Q={
 "Sports":[
@@ -460,15 +460,14 @@ function ask(cat){
   startTimer(function(){finish(null,false)});
 }
 function result(ok,late){
-  var nx=$("next");nx.hidden=false;
   if(ok){
-    $("msg").textContent="Correct! Well done!";nx.textContent="GO TO THE WHEEL";
-    nx.onclick=function(){show(3);spinning=false;$("spin").disabled=false;focusOn($("spin"))};
-  }else{
-    $("msg").textContent=(late?"Time’s up!":"Not quite.")+" The right answer is highlighted.";nx.textContent="TRY ANOTHER QUESTION";
-    nx.onclick=home;
+    // the wheel opens and spins by itself
+    $("msg").textContent="Correct! Well done!";
+    setTimeout(function(){show(3);setTimeout(spin,800)},1500);
+    return;
   }
-  focusOn(nx);
+  $("msg").textContent=(late?"Time’s up!":"Not quite.")+" The right answer is highlighted.";
+  $("next").hidden=false;focusOn($("next"));
 }
 Object.keys(Q).forEach(function(k){
   var b=document.createElement("button");
@@ -507,7 +506,7 @@ function pick(){
 }
 function spin(){
   if(spinning)return;
-  spinning=true;$("spin").disabled=true;
+  spinning=true;
   win=pick();
   var full=2*Math.PI,start=rot%full;
   var target=-Math.PI/2-(win*A+A/2)+(Math.random()-.5)*A*.7;
@@ -523,9 +522,9 @@ function spin(){
 }
 function won(){
   var p=PRIZES[win];if(p.stock!=null)p.stock--;
-  $("prize").textContent=p.n;$("modal").className="show";focusOn($("ok"));
+  spinning=false;$("prize").textContent=p.n;$("modal").className="show";focusOn($("ok"));
 }
-$("spin").onclick=spin;
+$("next").onclick=home;
 $("ok").onclick=function(){$("modal").className="";home()};
 drawWheel();turn();
 
