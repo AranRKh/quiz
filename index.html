@@ -852,7 +852,7 @@ function addCat(k){
 Object.keys(Q).forEach(addCat);
 // The photos load in the background, so the rest of the quiz works straight away.
 // Until they are here the Cities button is grey. Raise PICS_VERSION when pictures.js changes.
-var PICS_VERSION=7,citiesBtn=addCat("Cities");citiesBtn.disabled=true;
+var PICS_VERSION=8,citiesBtn=addCat("Cities");citiesBtn.disabled=true;
 function getPics(){
   var s=document.createElement("script");
   s.src="pictures.js?v="+PICS_VERSION;
